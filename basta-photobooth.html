@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basta Photobooth – Take photos, add filters, pick a frame</title>
+  <meta name="description" content="A free online photobooth. Take photos or upload your own, add filters, choose a frame, and download your photo strip.">
+  <link rel="stylesheet" href="photobooth.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#booth">Skip to the photobooth</a>
+
+  <header class="site-header">
+    <h1 class="logo"><span>B</span><span>a</span><span>s</span><span>t</span><span>a</span> <span>P</span><span>h</span><span>o</span><span>t</span><span>o</span><span>b</span><span>o</span><span>o</span><span>t</span><span>h</span></h1>
+    <p class="tagline">Take photos or upload your own. Add filters, pick a frame, and download.</p>
+    <p class="privacy-note">Your photos stay on your device. Nothing is uploaded.</p>
+  </header>
+
+  <!-- The booth is a sequence of steps, so the numbering is real -->
+  <main id="booth" class="booth">
+
+    <!-- STEP 1: Photos -->
+    <section class="step step-photos" aria-labelledby="step1-title">
+      <h2 id="step1-title"><span>1</span><span>.</span> <span>A</span><span>d</span><span>d</span> <span>y</span><span>o</span><span>u</span><span>r</span> <span>p</span><span>h</span><span>o</span><span>t</span><span>o</span><span>s</span></h2>
+
+      <div class="source-tabs" role="group" aria-label="Photo source">
+        <button type="button" class="tab" data-source="camera" aria-pressed="true">Use camera</button>
+        <button type="button" class="tab" data-source="upload" aria-pressed="false">Upload photos</button>
+      </div>
+
+      <!-- Camera -->
+      <div class="source-panel panel-camera" id="panel-camera">
+        <div class="viewfinder">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="countdown" id="countdown" aria-live="assertive"></div>
+          <div class="flash" id="flash" aria-hidden="true"></div>
+          <p class="camera-message" id="camera-message">Click "Start camera" to begin.</p>
+        </div>
+
+        <div class="camera-options">
+          <div class="field">
+            <label for="shots">Photos in your strip</label>
+            <select id="shots">
+              <option value="1">1 photo</option>
+              <option value="2">2 photos</option>
+              <option value="3">3 photos</option>
+              <option value="4" selected>4 photos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="timer">Countdown</label>
+            <select id="timer">
+              <option value="3" selected>3 seconds</option>
+              <option value="5">5 seconds</option>
+              <option value="10">10 seconds</option>
+            </select>
+          </div>
+
+          <div class="field field-check">
+            <input type="checkbox" id="mirror" checked>
+            <label for="mirror">Mirror the camera</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="btn-start-camera">Start camera</button>
+          <button type="button" class="btn btn-primary" id="btn-capture" disabled>Take photos</button>
+        </div>
+      </div>
+
+      <!-- Upload -->
+      <div class="source-panel panel-upload" id="panel-upload" hidden>
+        <label class="dropzone" for="file-input">
+          <span class="dropzone-title">Choose photos from your device</span>
+          <span class="dropzone-hint">Pick up to 4 images (JPG, PNG, or WebP). You can also drag them here.</span>
+        </label>
+        <input type="file" id="file-input" accept="image/*" multiple>
+      </div>
+
+      <!-- Taken / uploaded photos -->
+      <div class="photo-slots" aria-live="polite">
+        <h3 class="visually-hidden">Your photos</h3>
+        <ul class="slot-list" id="slot-list">
+          <li class="slot" data-slot="0"><span class="slot-empty">Photo 1</span></li>
+          <li class="slot" data-slot="1"><span class="slot-empty">Photo 2</span></li>
+          <li class="slot" data-slot="2"><span class="slot-empty">Photo 3</span></li>
+          <li class="slot" data-slot="3"><span class="slot-empty">Photo 4</span></li>
+        </ul>
+        <p class="slot-hint">Click a photo to retake or replace it.</p>
+      </div>
+    </section>
+
+    <!-- STEP 2: Filters -->
+    <section class="step step-filters" aria-labelledby="step2-title">
+      <h2 id="step2-title"><span>2</span><span>.</span> <span>P</span><span>i</span><span>c</span><span>k</span> <span>a</span> <span>f</span><span>i</span><span>l</span><span>t</span><span>e</span><span>r</span></h2>
+
+      <ul class="filter-list" id="filter-list">
+        <li><button type="button" class="filter" data-filter="original" aria-pressed="true">Original</button></li>
+        <li><button type="button" class="filter" data-filter="glow" aria-pressed="false">Glow</button></li>
+        <li><button type="button" class="filter" data-filter="clean-girl" aria-pressed="false">Clean girl</button></li>
+        <li><button type="button" class="filter" data-filter="strawberry" aria-pressed="false">Strawberry</button></li>
+        <li><button type="button" class="filter" data-filter="soft-pink" aria-pressed="false">Soft pink</button></li>
+        <li><button type="button" class="filter" data-filter="dreamy" aria-pressed="false">Dreamy</button></li>
+        <li><button type="button" class="filter" data-filter="y2k" aria-pressed="false">Y2K</button></li>
+        <li><button type="button" class="filter" data-filter="vintage" aria-pressed="false">Vintage film</button></li>
+        <li><button type="button" class="filter" data-filter="retro-70s" aria-pressed="false">Retro 70s</button></li>
+        <li><button type="button" class="filter" data-filter="sunset" aria-pressed="false">Sunset</button></li>
+        <li><button type="button" class="filter" data-filter="cool" aria-pressed="false">Cool blue</button></li>
+        <li><button type="button" class="filter" data-filter="noir" aria-pressed="false">Noir</button></li>
+        <li><button type="button" class="filter" data-filter="vhs" aria-pressed="false">VHS</button></li>
+        <li><button type="button" class="filter" data-filter="grain" aria-pressed="false">Film grain</button></li>
+        <li><button type="button" class="filter" data-filter="duotone" aria-pressed="false">Duotone</button></li>
+        <li><button type="button" class="filter" data-filter="pixel" aria-pressed="false">Pixel</button></li>
+      </ul>
+
+      <div class="field field-range">
+        <label for="filter-strength">Filter strength</label>
+        <input type="range" id="filter-strength" min="0" max="100" value="100">
+      </div>
+
+      <fieldset class="adjust">
+        <legend>Fine-tune</legend>
+        <div class="field field-range">
+          <label for="adj-brightness">Brightness</label>
+          <input type="range" id="adj-brightness" min="50" max="150" value="100">
+        </div>
+        <div class="field field-range">
+          <label for="adj-contrast">Contrast</label>
+          <input type="range" id="adj-contrast" min="50" max="150" value="100">
+        </div>
+        <div class="field field-range">
+          <label for="adj-warmth">Warmth</label>
+          <input type="range" id="adj-warmth" min="-50" max="50" value="0">
+        </div>
+        <button type="button" class="btn btn-small" id="btn-reset-adjust">Reset</button>
+      </fieldset>
+    </section>
+
+    <!-- STEP 3: Frame -->
+    <section class="step step-frame" aria-labelledby="step3-title">
+      <h2 id="step3-title"><span>3</span><span>.</span> <span>C</span><span>h</span><span>o</span><span>o</span><span>s</span><span>e</span> <span>a</span> <span>f</span><span>r</span><span>a</span><span>m</span><span>e</span></h2>
+
+      <fieldset class="layout-picker">
+        <legend>Layout</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="layout" value="strip-4" checked><span>Strip of 4</span></label>
+          <label class="choice"><input type="radio" name="layout" value="strip-3"><span>Strip of 3</span></label>
+          <label class="choice"><input type="radio" name="layout" value="grid-4"><span>2 × 2 grid</span></label>
+          <label class="choice"><input type="radio" name="layout" value="polaroid"><span>Polaroid</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="frame-picker">
+        <legend>Frame style</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="frame" value="classic" checked><span>Classic white</span></label>
+          <label class="choice"><input type="radio" name="frame" value="gingham"><span>Pink gingham</span></label>
+          <label class="choice"><input type="radio" name="frame" value="hearts"><span>Hearts</span></label>
+          <label class="choice"><input type="radio" name="frame" value="filmstrip"><span>Film strip</span></label>
+          <label class="choice"><input type="radio" name="frame" value="lace"><span>Lace</span></label>
+          <label class="choice"><input type="radio" name="frame" value="stars"><span>Starry night</span></label>
+          <label class="choice"><input type="radio" name="frame" value="none"><span>No frame</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- STEP 4: Customize -->
+    <section class="step step-customize" aria-labelledby="step4-title">
+      <h2 id="step4-title"><span>4</span><span>.</span> <span>M</span><span>a</span><span>k</span><span>e</span> <span>i</span><span>t</span> <span>y</span><span>o</span><span>u</span><span>r</span><span>s</span></h2>
+
+      <div class="field">
+        <label for="caption">Caption</label>
+        <input type="text" id="caption" maxlength="30" placeholder="Basta us, 2026">
+      </div>
+
+      <div class="field">
+        <label for="caption-font">Caption font</label>
+        <select id="caption-font">
+          <option value="script">Script</option>
+          <option value="rounded">Rounded</option>
+          <option value="typewriter">Typewriter</option>
+          <option value="bold">Bold</option>
+        </select>
+      </div>
+
+      <div class="field field-check">
+        <input type="checkbox" id="show-date" checked>
+        <label for="show-date">Show the date</label>
+      </div>
+
+      <div class="color-row">
+        <div class="field field-color">
+          <label for="frame-color">Frame color</label>
+          <input type="color" id="frame-color" value="#ffffff">
+        </div>
+        <div class="field field-color">
+          <label for="text-color">Text color</label>
+          <input type="color" id="text-color" value="#e8457b">
+        </div>
+      </div>
+
+      <fieldset class="stickers">
+        <legend>Stickers</legend>
+        <p class="sticker-hint">Pick a sticker, then click the strip to place it. Drag to move it.</p>
+        <ul class="sticker-list">
+          <li><button type="button" class="sticker" data-sticker="bow" aria-label="Bow sticker">🎀</button></li>
+          <li><button type="button" class="sticker" data-sticker="heart" aria-label="Heart sticker">♡</button></li>
+          <li><button type="button" class="sticker" data-sticker="star" aria-label="Star sticker">★</button></li>
+          <li><button type="button" class="sticker" data-sticker="sparkle" aria-label="Sparkle sticker">✦</button></li>
+          <li><button type="button" class="sticker" data-sticker="flower" aria-label="Flower sticker">✿</button></li>
+          <li><button type="button" class="sticker" data-sticker="cherry" aria-label="Cherry sticker">🍒</button></li>
+        </ul>
+        <button type="button" class="btn btn-small" id="btn-clear-stickers">Remove all stickers</button>
+      </fieldset>
+    </section>
+
+    <!-- Live preview of the finished strip -->
+    <section class="preview" aria-labelledby="preview-title">
+      <h2 id="preview-title"><span>Y</span><span>o</span><span>u</span><span>r</span> <span>p</span><span>h</span><span>o</span><span>t</span><span>o</span> <span>s</span><span>t</span><span>r</span><span>i</span><span>p</span></h2>
+      <div class="preview-frame">
+        <canvas id="preview-canvas" width="600" height="1800" aria-label="Preview of your photo strip"></canvas>
+        <p class="preview-empty" id="preview-empty">Add photos to see your strip here.</p>
+      </div>
+
+      <!-- STEP 5: Download -->
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-download" disabled>Download strip</button>
+        <button type="button" class="btn btn-secondary" id="btn-start-over">Start over</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with love. Basta Photobooth is free to use.</p>
+  </footer>
+
+  <script src="photobooth.js" defer></script>
+</body>
+</html>
